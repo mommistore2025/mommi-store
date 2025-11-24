@@ -1,0 +1,249 @@
+/* ========== БАЗОВЫЙ ЛАВАНДОВЫЙ ФОН ========== */
+:root{
+    --lav-1: #f3eefe; /* светлый лаванда */
+    --lav-2: #efe4ff; /* мягкий градиент */
+    --accent: #8a71db; /* сиренево-фиолетовый акцент */
+    --muted: #6b6b6b;
+}
+
+/* фон страницы — нежный градиент лаванды */
+body{
+    margin:0;
+    font-family: "Arial", sans-serif;
+    background: linear-gradient(180deg, var(--lav-1) 0%, var(--lav-2) 100%);
+    color: #140724;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    min-height:100vh;
+}
+
+/* HEADER */
+header{
+    padding:28px 16px;
+    text-align:center;
+    backdrop-filter: blur(6px);
+}
+.header-inner h1{
+    margin:0;
+    font-size:28px;
+    color: var(--accent);
+    letter-spacing:0.2px;
+    animation: glowTitle 3s ease-in-out infinite;
+    background-color: #efe4ff;
+    padding: 20px;
+    text-transform: uppercase ;
+}
+.subtitle{
+    margin:6px 0 0;color:var(--muted);
+}
+
+/* Заголовок секции */
+.section-title{
+    font-size:35px;
+    color: #875bd3;
+    margin: 6px 0 18px;
+    text-align:center;
+    animation: fadeInUp 1s ease both;
+    text-transform: uppercase ;
+}
+
+/* ========== СЕТКА ТОВАРОВ ========== */
+.products{
+    padding: 14px;
+    max-width:1100px;
+    margin: 0 auto 30px;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+/* Карточка товара */
+.product-card{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    text-decoration:none;
+    color:inherit;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+    border-radius:14px;
+    padding:14px;
+    box-shadow: 0 6px 20px rgba(76,57,126,0.08);
+    transition: transform .35s ease, box-shadow .35s ease;
+    overflow:hidden;
+    /* для анимации появления: начальное состояние */
+    opacity:0;
+    transform: translateY(26px);
+}
+
+/* вшитое равнение цен — оставляем footer снизу */
+.product-card:focus,
+.product-card:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 10px 30px rgba(76,57,126,0.12);
+}
+
+/* обёртка картинки — фиксированный блок чтобы картинки одинаково вели себя */
+.img-wrap {
+    width: 100%;
+    padding-top: 100%; /* делает контейнер квадратным */
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #fff, #fbf8ff);
+    margin-bottom: 12px;
+}
+
+/* картинка слегка парит (анимация) */
+.img-wrap img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* изображение подстраивается под квадрат */
+    object-position: center; /* центрируем картинку */
+    display: block;
+    transition: transform 6s ease;
+    animation: floatImg 6s ease-in-out infinite;
+}
+
+/* Заголовок */
+.product-card h3{
+    margin:0 0 8px;
+    font-size:18px;
+    color:#4d128fdc;
+    text-align: center;
+}
+
+/* цена — фон и единое выравнивание */
+.price{
+    display:inline-block;
+    background: linear-gradient(90deg, rgba(63, 188, 255, 0.804), rgba(219, 113, 208, 0.744));
+    color: #f3f1f4;
+    padding:8px 12px;
+    border-radius:10px;
+    font-weight:700;
+    font-size:16px;
+    margin:0 0 12px;
+    text-align: center;
+    
+}
+
+
+/* footer карточки (строка внизу) чтобы цены были на одном уровне
+   мы делаем footer с margin-top:auto в карточке (в HTML уже) */
+.product-footer{
+    margin-top:auto;
+    background: rgba(138,113,219,0.06);
+    padding:10px;
+    border-radius:10px;
+    text-align:center;
+    color:#46306b;
+    font-size:14px;
+}
+
+/* Адаптация: уменьшение отступов на телефоне */
+@media (max-width:600px){
+    .img-wrap {
+        padding-top: 100%; /* квадрат сохраняется */
+    }
+    .product-card{ padding:12px; }
+    .product-grid{ gap:12px; }
+}
+
+/* ========== ПУЛЬСИРУЮЩИЕ КНОПКИ В ФУТЕРЕ ========== */
+footer{
+    padding:18px 12px 36px;
+    text-align:center;
+    margin-top:12px;
+}
+.footer-inner p{ margin:0 0 8px; color:var(--muted); }
+.social{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    align-items:center;
+    margin:8px 0 12px;
+}
+.social-btn, .call-btn{
+    display:inline-block;
+    padding:10px 14px;
+    border-radius:10px;
+    text-decoration:none;
+    color:white;
+    background: linear-gradient(90deg, var(--accent), #6f54d6);
+    box-shadow: 0 6px 18px rgba(106,85,205,0.18);
+    font-weight:700;
+    transition: transform .25s ease, box-shadow .25s ease;
+    animation: softPulse 2.8s infinite;
+}
+.call-btn{ background: linear-gradient(90deg,#6bb3ff,#4b90ff); }
+
+/* при наведении */
+.social-btn:hover, .call-btn:hover{ transform: translateY(-4px); box-shadow: 0 14px 30px rgba(106,85,205,0.18); }
+
+/* ========== АНИМАЦИИ (ключевые) ========== */
+
+/* появление с лёгким подъёмом */
+@keyframes fadeInUp {
+    from { opacity:0; transform: translateY(18px); }
+    to { opacity:1; transform: translateY(0); }
+}
+
+/* мягкое свечение названия (очень нежно) */
+@keyframes glowTitle {
+    0%{ text-shadow: 0 0 0 rgba(138,113,219,0.0); }
+    50%{ text-shadow: 0 6px 18px rgba(138,113,219,0.12); }
+    100%{ text-shadow: 0 0 0 rgba(138,113,219,0.0); }
+}
+
+/* парение картинки */
+@keyframes floatImg {
+    0% { transform: scale(1) translateY(0); }
+    50% { transform: scale(1.03) translateY(-6px); }
+    100% { transform: scale(1) translateY(0); }
+}
+
+/* мягкая пульсация кнопок */
+@keyframes softPulse {
+    0% { transform: scale(1); box-shadow: 0 6px 18px rgba(106,85,205,0.18); }
+    50% { transform: scale(1.03); box-shadow: 0 14px 30px rgba(106,85,205,0.18); }
+    100% { transform: scale(1); box-shadow: 0 6px 18px rgba(106,85,205,0.18); }
+}
+
+/* когда карточка получает класс .show — она плавно появляется */
+.product-card.show{
+    opacity:1 !important;
+    transform: translateY(0) !important;
+    transition: transform .6s cubic-bezier(.16,.98,.47,1), opacity .6s ease;
+}
+
+/* небольшая задержка по порядку — задаётся через JS (inline style) */
+
+/* мелкие визуальные правки */
+.section-title{ margin-top:6px; }
+
+.lang {
+    display: none;
+}
+
+.lang.active {
+    display: block;
+}
+
+.lang-switcher {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.lang-switcher button {
+    padding: 6px 14px;
+    cursor: pointer;
+    border: 1px solid #888;
+    background: #fff;
+    border-radius: 6px;
+}
